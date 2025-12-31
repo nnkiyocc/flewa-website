@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.6)
+    ), url("Assets/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transform: scale(1.1);
+    animation: bgFadeIn 5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    filter: blur(5px);
+
+    z-index: -1;
+}
+
+
+
+
+/* --- Navigation --- */
+header {
+    padding: 30px 10%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2); /* black transparent 20% */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px 40px 10px 25px;
+    border-radius: 20px;
+    border: 1px solid #ffffff1f;
+    position: relative;
+    z-index: 10;
+}
+
+.logo-small {
+    display: flex;
+    align-items: center;
+}
+
+/* Nav logo image sizing */
+.logo-small img {
+    height: 40px;
+    width: auto;
+    display: block;
+    padding: 6px;
+    box-sizing: border-box;
+    margin-right: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li a.active, nav ul li a:hover {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 5px;
+}
+
+/* --- Hero Section --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    text-align: center;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Hero image sizing */
+.main-logo img {
+    height: 150px;
+    width: auto;
+    display: block;
+    box-sizing: border-box;
+    position: relative;
+    
+    opacity: 0;
+    animation: slideUpFade 0.4s cubic-bezier( 0.10, 0.71, 0.0, 1.2 ) forwards;
+}
+
+/* Small variant for nav */
+.logo-box.mini {
+    font-size: 18px;
+    border-width: 2px;
+    padding: 6px 10px;
+    margin-right: 0;
+}
+
+.main-logo h1 {
+    font-size: 50px;
+    text-align: left;
+    line-height: 1;
+}
+
+.main-logo h1 span {
+    font-weight: 400;
+}
+
+.description {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #ddd;
+    opacity: 0;
+    animation: slideUpFade 0.6s cubic-bezier( 0.10, 0.71, 0.0, 1.2 ) forwards;
+    animation-delay: 0.4s;
+}
+
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bgFadeIn {
+    from {
+        opacity: 0.1;
+        transform: scale(1.2);
+    }
+    to {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+}
